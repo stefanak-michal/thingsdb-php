@@ -192,6 +192,20 @@ class ThingsDB
         $response = $this->send($id, RequestType::EMIT_PEERS, [$scope, $roomId, $event, ...$args]);
         return $response->type === ResponseType::OK;
     }
+
+    /**
+     * Request info about the authenticated user.
+     * @link https://docs.thingsdb.io/v1/connect/socket/user-info/
+     * @since ThingsDB v1.14.0
+     * @return array
+     * @throws ThingsException
+     */
+    public function userInfo(): array
+    {
+        $id = $this->getNextId();
+        $response = $this->send($id, RequestType::USER_INFO);
+        return $response->data;
+    }
     
     /*
      * Listening

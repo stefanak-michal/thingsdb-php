@@ -39,6 +39,7 @@ Every method has comment (annotation) with required information and link to docu
 | leave       | Leave one or more room(s)                                   |
 | emit        | Emit an event to a room                                     |
 | emitPeers   | Emit an event to a room peers                               |
+| userInfo    | Request info about the authenticated user                   |
 | listening   | Listen for incoming packages                                |
 
 ### Listening
