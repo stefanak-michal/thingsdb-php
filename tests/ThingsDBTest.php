@@ -52,6 +52,21 @@ class ThingsDBTest extends ATest
     }
 
     #[Depends('testAuth')]
+    public function testUserInfo(): void
+    {
+        $info = self::$thingsDB->userInfo();
+        $this->assertIsArray($info);
+        $this->assertEquals($_ENV['THINGSDB_USERNAME'], $info['name']);
+        $this->assertIsInt($info['user_id']);
+        $this->assertGreaterThan(0, $info['user_id']);
+        $this->assertIsBool($info['has_password']);
+        $this->assertIsInt($info['created_at']);
+        $this->assertIsArray($info['access']);
+        $this->assertIsArray($info['tokens']);
+        $this->assertIsArray($info['whitelists']);
+    }
+
+    #[Depends('testAuth')]
     public function testCollection(): void
     {
         $this->stuffCollection(self::$thingsDB);

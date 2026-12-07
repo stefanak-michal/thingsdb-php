@@ -19,4 +19,5 @@ enum RequestType: int
     case LEAVE = 39;
     case EMIT = 40;
     case EMIT_PEERS = 41;  // requires ThingsDB >= 1.8.0
+    case USER_INFO = 42;  // requires ThingsDB >= 1.14.0
 }
